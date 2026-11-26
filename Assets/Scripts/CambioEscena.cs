@@ -8,4 +8,9 @@ public class CambioEscena : MonoBehaviour
     {
         SceneManager.LoadScene("GaleriaTiro");
     }
+
+     public void MultijugadorEscena()
+    {
+        SceneManager.LoadScene("Multijugador");
+    }
 }

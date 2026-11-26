@@ -8,12 +8,18 @@ public class Disparar : MonoBehaviour
     public float distancia = 100f;
 
     void Update()
+{
+    if (GestorRondasMultijugador.instancia != null &&
+        !GestorRondasMultijugador.instancia.RondaActiva)
     {
-        if (Input.GetMouseButtonDown(0))
-        {
-            DispararBala();
-        }
+        return;
     }
+
+    if (Input.GetMouseButtonDown(0))
+    {
+        DispararBala();
+    }
+}
 
     void DispararBala()
     {

@@ -11,5 +11,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GaleriaTiro.unity
     guid: 314b076df8f8b294b9ba8dfab2e480ec
+  - enabled: 1
+    path: Assets/Scenes/Multijugador.unity
+    guid: 0efe6b3612d3b384aa501813fb7bb297
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
