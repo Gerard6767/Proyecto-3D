@@ -156,3 +156,6 @@ MonoBehaviour:
   velocidad: 100
   tiempoVida: 3
   radio: 0.05
+  capasImpacto:
+    serializedVersion: 2
+    m_Bits: 8

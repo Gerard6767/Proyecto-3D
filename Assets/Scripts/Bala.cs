@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class Bala : MonoBehaviour
@@ -6,8 +7,12 @@ public class Bala : MonoBehaviour
     public float tiempoVida = 3f;
     public float radio = 0.05f;
 
+    [Header("Capas")]
+    public LayerMask capasImpacto;
+
     private Rigidbody rb;
     private Transform jugador;
+    
 
     void Start()
     {
@@ -36,24 +41,19 @@ public class Bala : MonoBehaviour
             radio,
             direccion,
             out impacto,
-            distanciaMovimiento
+            distanciaMovimiento,
+            capasImpacto
         ))
         {
-            if (jugador != null && impacto.transform.IsChildOf(jugador))
-            {
-                transform.position += direccion * distanciaMovimiento;
-                return;
-            }
-
-            ObjetoDestruible objeto = impacto.collider.GetComponentInParent<ObjetoDestruible>();
+            ObjetoDestruible objeto =
+                impacto.collider.GetComponentInParent<ObjetoDestruible>();
 
             if (objeto != null)
             {
                 objeto.Romper();
+                Destroy(gameObject);
+                return;
             }
-
-            Destroy(gameObject);
-            return;
         }
 
         transform.position += direccion * distanciaMovimiento;
