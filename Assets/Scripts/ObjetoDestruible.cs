@@ -1,9 +1,16 @@
-
 using UnityEngine;
 
 public class ObjetoDestruible : MonoBehaviour
 {
     public int puntos = 10;
+
+    private GestorDianas gestorDianas;
+
+    public void ConfigurarSpawner(GestorDianas gestor)
+    {
+        gestorDianas = gestor;
+    }
+
 
     public void Romper()
     {
@@ -11,6 +18,13 @@ public class ObjetoDestruible : MonoBehaviour
         {
             GestorRondasMultijugador.instancia.SumarPuntos(puntos);
         }
+
+        if (gestorDianas != null)
+        {
+            gestorDianas.DianaDestruida();
+        }
+
+        Destroy(gameObject);
 
         gameObject.SetActive(false);
     }

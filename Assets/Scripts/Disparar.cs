@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class Disparar : MonoBehaviour
@@ -8,6 +7,9 @@ public class Disparar : MonoBehaviour
     public GameObject prefabBala;
 
     public float distancia = 100f;
+
+    [Header("Capas")]
+    public LayerMask capasDianas;
 
     [Header("Tiempo entre disparos")]
     public float cooldownDisparo = 1f;
@@ -30,27 +32,37 @@ public class Disparar : MonoBehaviour
         }
     }
 
-    
-void DispararBala()
-{
-    // Punto exacto al que apunta el centro de la cámara
-    Vector3 objetivo = camara.position + camara.forward * distancia;
-
-    // Dirección desde el arma hasta el objetivo
-    Vector3 direccion = (objetivo - puntoDisparo.position).normalized;
-
-    GameObject nuevaBala = Instantiate(
-        prefabBala,
-        puntoDisparo.position,
-        Quaternion.LookRotation(direccion)
-    );
-
-    Bala scriptBala = nuevaBala.GetComponent<Bala>();
-
-    if (scriptBala != null)
+    void DispararBala()
     {
-        scriptBala.Configurar(transform.root);
-    }
-}
+        Camera cam = camara.GetComponent<Camera>();
 
+        Ray rayo = cam.ViewportPointToRay(
+            new Vector3(0.5f, 0.5f, 0f)
+        );
+
+        Vector3 objetivo = rayo.origin + rayo.direction * distancia;
+
+        RaycastHit impacto;
+
+        if (Physics.Raycast(rayo, out impacto, distancia, capasDianas))
+        {
+            objetivo = impacto.point;
+        }
+
+        Vector3 direccion =
+            (objetivo - puntoDisparo.position).normalized;
+
+        GameObject nuevaBala = Instantiate(
+            prefabBala,
+            puntoDisparo.position,
+            Quaternion.LookRotation(direccion)
+        );
+
+        Bala scriptBala = nuevaBala.GetComponent<Bala>();
+
+        if (scriptBala != null)
+        {
+            scriptBala.Configurar(transform.root);
+        }
+    }
 }
