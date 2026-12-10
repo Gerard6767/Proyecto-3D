@@ -2134,6 +2134,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 669740287}
+        m_TargetAssemblyTypeName: SonidosMenu, Assembly-CSharp
+        m_MethodName: ReproducirClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &602203763
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2812,6 +2824,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 669740287}
+        m_TargetAssemblyTypeName: SonidosMenu, Assembly-CSharp
+        m_MethodName: ReproducirClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &964850846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3015,6 +3039,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1867254287}
         m_TargetAssemblyTypeName: CambioEscena, Assembly-CSharp
         m_MethodName: GaleriaTiroEscena
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 669740287}
+        m_TargetAssemblyTypeName: SonidosMenu, Assembly-CSharp
+        m_MethodName: ReproducirClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3375,6 +3411,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1867254286}
         m_TargetAssemblyTypeName: ControladorJugar, Assembly-CSharp
         m_MethodName: VolverAlMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 669740287}
+        m_TargetAssemblyTypeName: SonidosMenu, Assembly-CSharp
+        m_MethodName: ReproducirClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4415,6 +4463,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1867254286}
         m_TargetAssemblyTypeName: ControladorJugar, Assembly-CSharp
         m_MethodName: AbrirModos
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 669740287}
+        m_TargetAssemblyTypeName: SonidosMenu, Assembly-CSharp
+        m_MethodName: ReproducirClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
