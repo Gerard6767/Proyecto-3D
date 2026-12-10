@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class Disparar : MonoBehaviour
@@ -5,6 +6,10 @@ public class Disparar : MonoBehaviour
     public Transform camara;
     public Transform puntoDisparo;
     public GameObject prefabBala;
+
+    [Header("Sonido del disparo")]
+    public AudioSource audioDisparo;
+    public AudioClip sonidoDisparo;
 
     public float distancia = 100f;
 
@@ -34,6 +39,12 @@ public class Disparar : MonoBehaviour
 
     void DispararBala()
     {
+        // Reproducir sonido del disparo
+        if (audioDisparo != null && sonidoDisparo != null)
+        {
+            audioDisparo.PlayOneShot(sonidoDisparo);
+        }
+
         Camera cam = camara.GetComponent<Camera>();
 
         Ray rayo = cam.ViewportPointToRay(
