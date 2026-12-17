@@ -3,6 +3,7 @@
 using System.Collections;
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class GestorDianas : MonoBehaviour
 {
@@ -55,7 +56,9 @@ public class GestorDianas : MonoBehaviour
         if (puntosSpawn.Length < cantidadDianas)
         {
             Debug.LogWarning("No hay suficientes puntos Spawn.");
+            SceneManager.LoadScene("Trastienda");
             return;
+            
         }
 
         dianasVivas = 0;
