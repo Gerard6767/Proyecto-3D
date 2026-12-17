@@ -137,10 +137,15 @@ public class GestorDianas : MonoBehaviour
         }
 
         // Reproducir sonido del recuerdo
-        if (audioRecuerdo != null && sonidoRecuerdo != null)
-        {
-            audioRecuerdo.PlayOneShot(sonidoRecuerdo);
-        }
+       if (audioRecuerdo != null && sonidoRecuerdo != null)
+{
+    audioRecuerdo.PlayOneShot(sonidoRecuerdo);
+    Debug.Log("SONIDO DEL RECUERDO REPRODUCIDO");
+}
+else
+{
+    Debug.LogError("FALTA AUDIO SOURCE O AUDIO CLIP");
+}
 
         // Esperar durante la transición
         yield return new WaitForSecondsRealtime(tiempoTransicion);
