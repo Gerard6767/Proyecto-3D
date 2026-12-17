@@ -19,6 +19,7 @@
             "ColumnId": "HierarchyViewColumn Name",
             "Visible": true,
             "Width": 241.0,
+            "Width": 205.0,
             "Index": 2
         },
         {

@@ -1,6 +1,8 @@
 
+
 using System.Collections;
 using UnityEngine;
+using TMPro;
 
 public class GestorDianas : MonoBehaviour
 {
@@ -10,8 +12,28 @@ public class GestorDianas : MonoBehaviour
 
     [Header("Interfaz")]
     public CanvasGroup pantallaNegra;
-    public float tiempoTransicion = 1f;
+    public TMP_Text textoRecuerdo;
+    public float tiempoTransicion = 2.5f;
 
+    [Header("Sonido de los recuerdos")]
+    public AudioSource audioRecuerdo;
+    public AudioClip sonidoRecuerdo;
+
+    [Header("Recuerdos del protagonista")]
+    [TextArea(2, 3)]
+    public string[] pensamientos =
+    {
+        "Esto... me recuerda a algo.",
+        "¿Por qué siento que ya he estado aquí?",
+        "Hay algo que debería recordar...",
+        "¿Por qué me resulta tan familiar este lugar?",
+        "Tengo la sensación de que algo salió mal...",
+        "Esa sensación... no es la primera vez.",
+        "¿Y si todo esto ya ocurrió antes?",
+        "Necesito recordar qué pasó..."
+    };
+
+    private int indicePensamiento = 0;
     private int dianasVivas = 0;
     private int cantidadDianas = 1;
     private bool cambiandoRonda = false;
@@ -103,13 +125,35 @@ public class GestorDianas : MonoBehaviour
             pantallaNegra.alpha = 1f;
         }
 
-        // Esperar un segundo
+        // Mostrar pensamiento del protagonista
+        if (textoRecuerdo != null &&
+            pensamientos != null &&
+            pensamientos.Length > 0)
+        {
+            textoRecuerdo.text = pensamientos[indicePensamiento];
+
+            indicePensamiento =
+                (indicePensamiento + 1) % pensamientos.Length;
+        }
+
+        // Reproducir sonido del recuerdo
+       if (audioRecuerdo != null && sonidoRecuerdo != null)
+{
+    audioRecuerdo.PlayOneShot(sonidoRecuerdo);
+    Debug.Log("SONIDO DEL RECUERDO REPRODUCIDO");
+}
+else
+{
+    Debug.LogError("FALTA AUDIO SOURCE O AUDIO CLIP");
+}
+
+        // Esperar durante la transición
         yield return new WaitForSecondsRealtime(tiempoTransicion);
 
-        // Aumentar el número de dianas
+        // Aumentar número de dianas
         cantidadDianas++;
 
-        // Crear la siguiente tanda
+        // Crear siguiente tanda
         CrearTanda();
 
         // Ocultar pantalla negra
