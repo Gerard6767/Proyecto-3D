@@ -111,11 +111,10 @@ void Mover()
 {
     bool enSuelo = controlador.isGrounded;
 
-    // Si toca el suelo, detener la caida.
-    if (enSuelo && velocidadVertical < 0f)
-    {
-        velocidadVertical = -2f;
-    }
+if (enSuelo)
+{
+    velocidadVertical = -2f;
+}
 
     // Saltar una sola vez al pulsar Espacio.
     if (enSuelo && Input.GetKeyDown(KeyCode.Space) && !agachado)

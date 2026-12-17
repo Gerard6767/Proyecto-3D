@@ -16,12 +16,16 @@ public class GestorRondasMultijugador : MonoBehaviour
     public GameObject panelFinal;
     public TMP_Text textoResultado;
 
-    [Header("Transicion")]
+    [Header("Transicion de dianas")]
     public CanvasGroup pantallaNegra;
     public float tiempoTransicion = 1f;
 
+    [Header("Pantalla de inicio de turno")]
+    public CanvasGroup pantallaCambioJugador;
+    public TMP_Text textoCambioJugador;
+
     [Header("Menu")]
-    public string nombreEscenaMenu = "MenuPrincipal";
+    public string nombreEscenaMenu = "Menu Inicial";
 
     [Header("Configuracion")]
     public float tiempoRonda = 120f;
@@ -31,10 +35,6 @@ public class GestorRondasMultijugador : MonoBehaviour
     public Transform[] puntosSpawn;
     public int minimoDianas = 1;
     public int maximoDianas = 5;
-
-    [Header("Transicion entre jugadores")]
-    public CanvasGroup pantallaCambioJugador;
-    public float tiempoCambioJugador = 5f;
 
     private float tiempoRestante;
 
@@ -46,6 +46,7 @@ public class GestorRondasMultijugador : MonoBehaviour
 
     private bool rondaActiva = false;
     private bool cambiandoJugador = false;
+    private bool esperandoInicio = false;
 
     private List<GameObject> dianasActuales = new List<GameObject>();
 
@@ -68,12 +69,19 @@ public class GestorRondasMultijugador : MonoBehaviour
             pantallaNegra.blocksRaycasts = false;
         }
 
+        if (pantallaCambioJugador != null)
+        {
+            pantallaCambioJugador.alpha = 0f;
+            pantallaCambioJugador.interactable = false;
+            pantallaCambioJugador.blocksRaycasts = false;
+        }
+
         IniciarPartida();
     }
 
     void Update()
     {
-        if (!rondaActiva)
+        if (!rondaActiva || cambiandoJugador)
             return;
 
         tiempoRestante -= Time.deltaTime;
@@ -97,8 +105,61 @@ public class GestorRondasMultijugador : MonoBehaviour
         EliminarDianas();
         CrearTandaAleatoria();
 
-        IniciarTurno();
+        MostrarPantallaInicio("JUGADOR 1");
     }
+
+    void MostrarPantallaInicio(string jugador)
+    {
+        esperandoInicio = true;
+        rondaActiva = false;
+
+        if (textoCambioJugador != null)
+            textoCambioJugador.text = jugador;
+
+        if (pantallaCambioJugador != null)
+        {
+            pantallaCambioJugador.alpha = 1f;
+            pantallaCambioJugador.interactable = true;
+            pantallaCambioJugador.blocksRaycasts = true;
+        }
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        ActualizarInterfaz();
+    }
+
+    public void ComenzarTurnoDesdePantalla()
+{
+    if (!esperandoInicio)
+        return;
+
+    esperandoInicio = false;
+
+    if (pantallaCambioJugador != null)
+    {
+        pantallaCambioJugador.alpha = 0f;
+        pantallaCambioJugador.interactable = false;
+        pantallaCambioJugador.blocksRaycasts = false;
+    }
+
+    StartCoroutine(PrepararCamara());
+}
+
+IEnumerator PrepararCamara()
+{
+    Cursor.lockState = CursorLockMode.None;
+    Cursor.visible = true;
+
+   yield return null;
+
+    Cursor.lockState = CursorLockMode.Locked;
+    Cursor.visible = false;
+
+    yield return null;
+
+    IniciarTurno();
+}
 
     void IniciarTurno()
     {
@@ -110,14 +171,14 @@ public class GestorRondasMultijugador : MonoBehaviour
 
     void TerminarTurno()
     {
-        if (cambiandoJugador)
+        if (cambiandoJugador || esperandoInicio)
             return;
 
         rondaActiva = false;
 
         if (jugadorActual == 1)
         {
-            StartCoroutine(CambiarJugador());
+            CambiarJugador();
         }
         else
         {
@@ -125,43 +186,23 @@ public class GestorRondasMultijugador : MonoBehaviour
         }
     }
 
-    IEnumerator CambiarJugador()
-{
-    cambiandoJugador = true;
-
-    // Mostrar la nueva pantalla negra
-    if (pantallaCambioJugador != null)
+    void CambiarJugador()
     {
-        pantallaCambioJugador.alpha = 1f;
-        pantallaCambioJugador.interactable = true;
-        pantallaCambioJugador.blocksRaycasts = true;
+        cambiandoJugador = true;
+
+        jugadorActual = 2;
+
+        // Eliminar las dianas del jugador 1
+        EliminarDianas();
+
+        // Crear nuevas dianas para el jugador 2
+        CrearTandaAleatoria();
+
+        cambiandoJugador = false;
+
+        // Mostrar la pantalla hasta que el jugador pulse el boton
+        MostrarPantallaInicio("JUGADOR 2");
     }
-
-    // Esperar 5 segundos
-    yield return new WaitForSecondsRealtime(tiempoCambioJugador);
-
-    // Cambiar al jugador 2
-    jugadorActual = 2;
-
-    // Eliminar las dianas del jugador 1
-    EliminarDianas();
-
-    // Crear nuevas dianas para el jugador 2
-    CrearTandaAleatoria();
-
-    // Ocultar la pantalla
-    if (pantallaCambioJugador != null)
-    {
-        pantallaCambioJugador.alpha = 0f;
-        pantallaCambioJugador.interactable = false;
-        pantallaCambioJugador.blocksRaycasts = false;
-    }
-
-    // Comenzar el turno del jugador 2
-    IniciarTurno();
-
-    cambiandoJugador = false;
-}
 
     void CrearTandaAleatoria()
     {
@@ -175,7 +216,6 @@ public class GestorRondasMultijugador : MonoBehaviour
         int maximo = Mathf.Min(maximoDianas, puntosSpawn.Length);
         int minimo = Mathf.Clamp(minimoDianas, 1, maximo);
 
-        // Elegir una cantidad aleatoria
         int cantidad = Random.Range(minimo, maximo + 1);
 
         dianasVivas = 0;
@@ -218,44 +258,45 @@ public class GestorRondasMultijugador : MonoBehaviour
     }
 
     public void DianaDestruida(GameObject diana)
-{
-    if (!rondaActiva || cambiandoJugador)
-        return;
-
-    dianasActuales.Remove(diana);
-
-    dianasVivas--;
-
-    // Cuando se destruyen todas las dianas
-    if (dianasVivas <= 0)
     {
-        StartCoroutine(NuevaTanda());
-    }
-}
-IEnumerator NuevaTanda()
-{
-    cambiandoJugador = true;
+        if (!rondaActiva || cambiandoJugador)
+            return;
 
-    // Mostrar pantalla negra
-    if (pantallaNegra != null)
-    {
-        pantallaNegra.alpha = 1f;
+        dianasActuales.Remove(diana);
+
+        dianasVivas--;
+
+        if (dianasVivas <= 0)
+        {
+            StartCoroutine(NuevaTanda());
+        }
     }
 
-    // Esperar un segundo
-    yield return new WaitForSecondsRealtime(tiempoTransicion);
-
-    // Crear una nueva tanda aleatoria
-    CrearTandaAleatoria();
-
-    // Ocultar pantalla negra
-    if (pantallaNegra != null)
+    IEnumerator NuevaTanda()
     {
-        pantallaNegra.alpha = 0f;
-    }
+        cambiandoJugador = true;
 
-    cambiandoJugador = false;
-}
+        // Mostrar pantalla negra
+        if (pantallaNegra != null)
+        {
+            pantallaNegra.alpha = 1f;
+        }
+
+        // Esperar un segundo
+        yield return new WaitForSecondsRealtime(tiempoTransicion);
+
+        // Crear una nueva tanda aleatoria
+        if (rondaActiva)
+            CrearTandaAleatoria();
+
+        // Ocultar pantalla negra
+        if (pantallaNegra != null)
+        {
+            pantallaNegra.alpha = 0f;
+        }
+
+        cambiandoJugador = false;
+    }
 
     void EliminarDianas()
     {
@@ -336,22 +377,23 @@ IEnumerator NuevaTanda()
         if (pantallaNegra != null)
             pantallaNegra.alpha = 0f;
 
+        if (pantallaCambioJugador != null)
+            pantallaCambioJugador.alpha = 0f;
+
         cambiandoJugador = false;
+        esperandoInicio = false;
 
         EliminarDianas();
         IniciarPartida();
-
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
     }
 
     public void VolverAlMenu()
-{
-    Time.timeScale = 1f;
+    {
+        Time.timeScale = 1f;
 
-    Cursor.lockState = CursorLockMode.None;
-    Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
 
-    SceneManager.LoadScene("Menu Inicial");
-}
+        SceneManager.LoadScene(nombreEscenaMenu);
+    }
 }

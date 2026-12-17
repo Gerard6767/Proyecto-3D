@@ -50,7 +50,6 @@ public class Disparar : MonoBehaviour
         Ray rayo = cam.ViewportPointToRay(
             new Vector3(0.5f, 0.5f, 0f)
         );
-
         Vector3 objetivo = rayo.origin + rayo.direction * distancia;
 
         RaycastHit impacto;
@@ -58,6 +57,7 @@ public class Disparar : MonoBehaviour
         if (Physics.Raycast(rayo, out impacto, distancia, capasDianas))
         {
             objetivo = impacto.point;
+            
         }
 
         Vector3 direccion =
