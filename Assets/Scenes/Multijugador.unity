@@ -1972,7 +1972,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 789270798}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 53c335085a83d3b458e96dd1739b93e0, type: 3}
   m_Name: 
@@ -2097,8 +2097,8 @@ MonoBehaviour:
   camara: {fileID: 174635101}
   puntoDisparo: {fileID: 92481612}
   prefabBala: {fileID: 8401092368516149362, guid: c04a37e07398e28478f3ede6e4402e92, type: 3}
-  audioDisparo: {fileID: 0}
-  sonidoDisparo: {fileID: 0}
+  audioDisparo: {fileID: 789270799}
+  sonidoDisparo: {fileID: 8300000, guid: fdeae6c4fe01a6842a86f52a76b17986, type: 3}
   distancia: 100
   capasDianas:
     serializedVersion: 2
