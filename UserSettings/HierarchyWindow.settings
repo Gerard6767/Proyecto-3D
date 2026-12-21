@@ -18,7 +18,11 @@
         {
             "ColumnId": "HierarchyViewColumn Name",
             "Visible": true,
+<<<<<<< HEAD
             "Width": 243.0,
+=======
+            "Width": 200.0,
+>>>>>>> origin/MS3
             "Index": 2
         },
         {
