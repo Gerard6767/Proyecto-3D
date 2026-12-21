@@ -4,8 +4,15 @@ using System.Collections;
 
 public class Puerta : ObjetoInteractuable
 {
+    [Header("Apertura")]
     public float anguloApertura = 90f;
     public float velocidad = 180f;
+
+    [Header("Obstaculos")]
+    public Transform hierbas;
+
+    [Header("Llave")]
+    public bool necesitaLlave = false;
 
     private Quaternion rotacionCerrada;
     private Quaternion rotacionAbierta;
@@ -22,12 +29,38 @@ public class Puerta : ObjetoInteractuable
     }
 
     public override void Interactuar()
+{
+    Debug.Log("PUERTA INTERACTUADA");
+    Debug.Log("Necesita llave: " + necesitaLlave);
+    Debug.Log("Llave conseguida: " + Llave.llaveConseguida);
+
+    if (moviendose)
+        return;
+
+    if (!abierta && QuedanHierbas())
     {
-        if (!moviendose)
-        {
-            Debug.Log("ABRIENDO O CERRANDO PUERTA");
-            StartCoroutine(AbrirCerrar());
-        }
+        Debug.Log("Destruye las hierbas primero");
+        return;
+    }
+
+    if (!abierta && necesitaLlave && !Llave.llaveConseguida)
+    {
+        Debug.Log("NO PUEDES ABRIR: FALTA LA LLAVE");
+        return;
+    }
+
+    StartCoroutine(AbrirCerrar());
+}
+
+    bool QuedanHierbas()
+    {
+        if (hierbas == null)
+            return false;
+
+        ObjetoDestruible[] objetos =
+            hierbas.GetComponentsInChildren<ObjetoDestruible>();
+
+        return objetos.Length > 0;
     }
 
     IEnumerator AbrirCerrar()
@@ -37,13 +70,9 @@ public class Puerta : ObjetoInteractuable
         Quaternion destino;
 
         if (abierta)
-        {
             destino = rotacionCerrada;
-        }
         else
-        {
             destino = rotacionAbierta;
-        }
 
         while (Quaternion.Angle(transform.localRotation, destino) > 0.1f)
         {

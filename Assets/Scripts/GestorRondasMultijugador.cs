@@ -394,6 +394,6 @@ IEnumerator PrepararCamara()
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        SceneManager.LoadScene(nombreEscenaMenu);
+        SceneManager.LoadScene("Menu Inicial");
     }
 }

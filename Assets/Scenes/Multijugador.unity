@@ -4562,7 +4562,7 @@ MonoBehaviour:
   pantallaCambioJugador: {fileID: 2083902338}
   textoCambioJugador: {fileID: 1619026068}
   nombreEscenaMenu: MenuPrincipal
-  tiempoRonda: 5
+  tiempoRonda: 60
   prefabDiana: {fileID: 6225575436444271034, guid: bd6edef4432c06944a370f3d17c4e8ec, type: 3}
   puntosSpawn:
   - {fileID: 1492012934}

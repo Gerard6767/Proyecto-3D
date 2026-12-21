@@ -38,6 +38,7 @@ public class Jugador : MonoBehaviour
 
     void Start()
     {
+        Llave.ReiniciarLlave();
        // Vector3 initCamPos = camara.localPosition;
         //float initCamPosY = initCamPos.Y;
         controlador = GetComponent<CharacterController>();
