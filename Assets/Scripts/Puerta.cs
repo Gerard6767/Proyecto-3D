@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using System.Collections;
+using UnityEngine.UI;
 
 public class Puerta : ObjetoInteractuable
 {
@@ -14,6 +15,13 @@ public class Puerta : ObjetoInteractuable
     [Header("Llave")]
     public bool necesitaLlave = false;
 
+    [Header("Final del juego")]
+    public bool esUltimaPuerta = false;
+    public GameObject pantallaNegra;
+    public Text textoFinal;
+    [TextArea]
+    public string mensajeFinal = "HAS COMPLETADO EL JUEGO";
+
     private Quaternion rotacionCerrada;
     private Quaternion rotacionAbierta;
 
@@ -26,31 +34,32 @@ public class Puerta : ObjetoInteractuable
 
         rotacionAbierta = rotacionCerrada *
             Quaternion.Euler(0, -anguloApertura, 0);
+
+        if (pantallaNegra != null)
+            pantallaNegra.SetActive(false);
     }
 
     public override void Interactuar()
-{
-    Debug.Log("PUERTA INTERACTUADA");
-    Debug.Log("Necesita llave: " + necesitaLlave);
-    Debug.Log("Llave conseguida: " + Llave.llaveConseguida);
-
-    if (moviendose)
-        return;
-
-    if (!abierta && QuedanHierbas())
     {
-        Debug.Log("Destruye las hierbas primero");
-        return;
-    }
+        Debug.Log("PUERTA INTERACTUADA");
 
-    if (!abierta && necesitaLlave && !Llave.llaveConseguida)
-    {
-        Debug.Log("NO PUEDES ABRIR: FALTA LA LLAVE");
-        return;
-    }
+        if (moviendose)
+            return;
 
-    StartCoroutine(AbrirCerrar());
-}
+        if (!abierta && QuedanHierbas())
+        {
+            Debug.Log("Destruye las hierbas primero");
+            return;
+        }
+
+        if (!abierta && necesitaLlave && !Llave.llaveConseguida)
+        {
+            Debug.Log("NO PUEDES ABRIR: FALTA LA LLAVE");
+            return;
+        }
+
+        StartCoroutine(AbrirCerrar());
+    }
 
     bool QuedanHierbas()
     {
@@ -89,5 +98,17 @@ public class Puerta : ObjetoInteractuable
 
         abierta = !abierta;
         moviendose = false;
+
+        // FINAL DEL JUEGO
+        if (abierta && esUltimaPuerta)
+        {
+            yield return new WaitForSeconds(5f);
+
+            if (pantallaNegra != null)
+                pantallaNegra.SetActive(true);
+
+            if (textoFinal != null)
+                textoFinal.text = mensajeFinal;
+        }
     }
 }
